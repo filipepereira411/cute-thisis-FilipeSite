@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>katyj98 — Portal "This Is ♥" & IA</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #f5f5f5;
+            --text-muted: #b3b3b3;
+            --accent: #ef4444;
+            --charcoal: #6e7681;
+            --bismuth: #d946ef;
+            --scrapbook: #f59e0b;
+            --admin: #3b82f6;
+            --client: #10b981;
+            --border-color: #2c2c2c;
+        }
+
+        /* MODO IA POSITIVO (Brilhante, Harmónico, Dourado/Pastel) */
+        body.ai-positive {
+            --bg-color: #fffbeb;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --accent: #ec4899;
+            --border-color: #fde68a;
+            background-image: radial-gradient(circle at top, #fef3c7 0%, #fffbeb 100%);
+        }
+        body.ai-positive .card {
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.15);
+            border-radius: 18px;
+        }
+        body.ai-positive header h1::after {
+            content: " ✨💖";
+        }
+
+        /* MODO IA NEGATIVO (Glitch, Corrompido, Caótico) */
+        body.ai-negative {
+            --bg-color: #050000;
+            --card-bg: #140005;
+            --text-main: #ff2a55;
+            --text-muted: #991b1b;
+            --accent: #dc2626;
+            --border-color: #7f1d1d;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        body.ai-negative .card {
+            transform: rotate(-0.8deg);
+            border: 1px dashed #ff2a55;
+            box-shadow: -4px 4px 0px #450a0a;
+        }
+        body.ai-negative .card:nth-child(even) {
+            transform: rotate(0.9deg);
+        }
+        body.ai-negative header h1 {
+            text-shadow: 3px 0 #00ffff, -3px 0 #ff0000;
+            animation: glitch 0.4s infinite alternate;
+        }
+
+        @keyframes glitch {
+            0% { transform: skewX(-3deg); }
+            100% { transform: skewX(3deg); }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            transition: all 0.4s ease;
+        }
+
+        /* BARRA SUPERIOR */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .user-status {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        /* PAINEL DE IA */
+        .ai-panel {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem auto;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .ai-controls {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        header {
+            text-align: center;
+            padding: 2.5rem 1rem 1.5rem;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.4rem;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem 4rem;
+        }
+
+        /* AUTENTICAÇÃO */
+        .auth-container {
+            max-width: 440px;
+            margin: 3rem auto;
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: bold;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.65rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-group input { width: auto; }
+
+        /* CARDS E BOTÕES */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.2rem;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s, all 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .badge {
+            font-size: 0.72rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: #fff;
+            display: inline-block;
+            margin-bottom: 0.4rem;
+        }
+
+        .badge-charcoal { background-color: var(--charcoal); }
+        .badge-bismuth { background-color: var(--bismuth); }
+        .badge-scrapbook { background-color: var(--scrapbook); color: #121212; }
+        .badge-admin { background-color: var(--admin); }
+        .badge-client { background-color: var(--client); }
+
+        .btn {
+            display: inline-block;
+            text-align: center;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            text-decoration: none;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover { opacity: 0.85; }
+        .btn-full { width: 100%; }
+        .btn-pos { background-color: #10b981; color: #fff; }
+        .btn-neg { background-color: #991b1b; color: #fff; }
+        .btn-neu { background-color: #4b5563; color: #fff; }
+
+        .hidden { display: none !important; }
+
+        .alert {
+            padding: 0.7rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            background-color: rgba(239, 68, 68, 0.15);
+            border: 1px solid var(--accent);
+        }
+
+        .admin-box {
+            background-color: var(--card-bg);
+            border: 2px solid var(--admin);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE ESTADO -->
+    <div class="topbar">
+        <div><strong>katyj98</strong> • Arquivo "This Is ♥"</div>
+        <div class="user-status" id="userStatus">
+            <span>Não autenticado</span>
+        </div>
+    </div>
+
+    <!-- MÓDULO DE IA (SEMPRE DISPONÍVEL OU APÓS LOGIN) -->
+    <div class="ai-panel">
+        <div>
+            <strong>🤖 Núcleo IA "This Is":</strong>
+            <span id="aiStateText" style="color: var(--text-muted); font-size: 0.9rem;">Estado Neutro (Original)</span>
+        </div>
+        <div class="ai-controls">
+            <button class="btn btn-pos" onclick="setAIState('positive')">✨ Degenerar Positivo</button>
+            <button class="btn btn-neu" onclick="setAIState('neutral')">⚖️ Restaurar</button>
+            <button class="btn btn-neg" onclick="setAIState('negative')">☣️ Degenerar Negativo</button>
+        </div>
+    </div>
+
+    <!-- SECÇÃO DE AUTENTICAÇÃO -->
+    <div id="authSection" class="auth-container">
+        <div class="auth-tabs">
+            <button class="tab-btn active" onclick="switchAuthTab('login')">Entrar</button>
+            <button class="tab-btn" onclick="switchAuthTab('register')">Registar</button>
+            <button class="tab-btn" onclick="switchAuthTab('recover')">Recuperar</button>
+        </div>
+
+        <div id="authAlert" class="alert hidden"></div>
+
+        <!-- FORMULÁRIO DE LOGIN -->
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label>Tipo de Conta / Personagem</label>
+                <select id="loginRole">
+                    <optgroup label="Personagens (This Is ♥)">
+                        <option value="Charcoal">Charcoal (Personagem)</option>
+                        <option value="Bismuth">Bismuth (Personagem)</option>
+                        <option value="Scrapbook">Scrapbook (Personagem)</option>
+                    </optgroup>
+                    <optgroup label="Contas do Sistema">
+                        <option value="Cliente">Cliente / Fã</option>
