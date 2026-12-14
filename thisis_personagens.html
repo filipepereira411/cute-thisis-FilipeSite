@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universo "This is ♥︎" — Todas as Personagens (katyj98)</title>
+<style>
+  :root {
+    --bg: #0f111a;
+    --surface: #181b28;
+    --surface-hover: #212536;
+    --border: #2c3146;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent-charcoal: #64748b;
+    --accent-bismuth: #d946ef;
+    --accent-scrapbook: #f59e0b;
+    --accent-firework: #ef4444;
+    --accent-pistachio: #84cc16;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #e879f9, #fbbf24, #f87171);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .filter-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: #334155;
+    border-color: #64748b;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    background: var(--surface-hover);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+  }
+
+  .card.charcoal::before { background: linear-gradient(90deg, #334155, #94a3b8); }
+  .card.bismuth::before { background: linear-gradient(90deg, #06b6d4, #d946ef, #eab308); }
+  .card.scrapbook::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
+  .card.firework::before { background: linear-gradient(90deg, #dc2626, #f97316, #a855f7); }
+  .card.pistachio::before { background: linear-gradient(90deg, #65a30d, #a3e635); }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    margin-bottom: 0.8rem;
+  }
+
+  .badge-main { background: rgba(217, 70, 239, 0.15); color: #f0abfc; border: 1px solid rgba(217, 70, 239, 0.3); }
+  .badge-upcoming { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+  .badge-mascot { background: rgba(132, 204, 22, 0.15); color: #bef264; border: 1px solid rgba(132, 204, 22, 0.3); }
+
+  .card h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .song-title {
+    font-size: 0.92rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  .meta-list {
+    list-style: none;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meta-list li {
+    margin-bottom: 0.35rem;
+  }
+
+  .meta-label {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .description {
+    font-size: 0.93rem;
+    color: #cbd5e1;
+  }
+
+  .section-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-box h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.8rem;
+    color: #f8fafc;
+  }
+
+  .secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .secondary-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+
+  .secondary-item h4 {
+    color: #fbbf24;
+    margin-bottom: 0.3rem;
+  }
+
+  .secondary-item p {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Série "This is ♥︎" — Todas as Personagens</h1>
+    <p class="subtitle">
+      Guia completo das personagens originais (OCs) criadas por <strong>katyj98</strong> (kitkatyj) para a série de animações musicais do universo <em>Object Shows</em>.
+    </p>
+  </header>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCards('all')">Todas (5)</button>
+    <button class="filter-btn" onclick="filterCards('series')">Série Principal "This is" (4)</button>
+    <button class="filter-btn" onclick="filterCards('bonus')">Mascote / Origem (1)</button>
+  </div>
+
+  <div class="grid" id="character-grid">
+    <!-- 1. Charcoal -->
+    <article class="card charcoal" data-category="series">
+      <span class="badge badge-main">Episódio 1 • 2021</span>
+      <h2>Charcoal (Carvão)</h2>
+      <div class="song-title">Música: "Mirror" (Porter Robinson)</div>
+      <ul class="meta-list">
+        <li><span class="meta-label">Pronomes:</span> They/Them (Elu/Delu)</li>
+        <li><span class="meta-label">Objeto:</span> Barra de carvão de desenho</li>
+        <li><span class="meta-label">Tema:</span> Perda de criatividade ao crescer e autodescoberta</li>
+      </ul>
+      <p class="description">
+        A primeira personagem da série <em>This is ♥︎</em>. Representa o contraste entre sujar as mãos e criar arte, explorando as emoções da transição para a vida adulta e a insegurança artística. Teve também uma banda desenhada derivada intitulada <em>Beyond the Mark</em>.
+      </p>
+    </article>
+
+    <!-- 2. Bismuth -->
+    <article class="card bismuth" data-category="series">
+      <span class="badge badge-main">Episódio 2 • 2022</span>
+      <h2>Bismuth (Bismuto)</h2>
+      <div class="song-title">Música: "Choices" (Original)</div>
+      <ul class="meta-list">
+        <li><span class="meta-label">Pronomes:</span> She/Her (Ela/Dela) • Não-binária / Bissexual</li>
+        <li><span class="meta-label">Objeto:</span> Cristal metálico iridescente (Elemento Bi, 83)</li>
+        <li><span class="meta-label">Tema:</span> Identidade, escolhas de vida, ciência vs. arte</li>
+      </ul>
+      <p class="description">
+        Protagonista do segundo vídeo da série, cuja animação geométrica foi parcialmente gerada por código. Simboliza a estrutura rígida da ciência e matemática em conflito com a expressão criativa e o peso das decisões pessoais.
+      </p>
+    </article>
+
+    <!-- 3. Scrapbook -->
+    <article class="card scrapbook" data-category="series">
+      <span class="badge badge-main">Episódio 3 • 2024</span>
+      <h2>Scrapbook (Álbum de Recortes)</h2>
+      <div class="song-title">Música: "Memories With You Again" (Original)</div>
+      <ul class="meta-list">
+        <li><span class="meta-label">Pronomes:</span> He/Him (Ele/Dele) • Pansexual</li>
+        <li><span class="meta-label">Objeto:</span> Caderno/álbum de memórias com fecho e autocolantes</li>
+        <li><span class="meta-label">Tema:</span> Nostalgia, crescimento e memórias de infância</li>
+      </ul>
+      <p class="description">
+        O protagonista da terceira grande animação, produzida ao longo de cerca de um ano e meio. O cadeado/fecho magnético no seu corpo simboliza esconder o verdadeiro "eu" para se encaixar nas expectativas da vida adulta.
+      </p>
+    </article>
+
+    <!-- 4. Firework -->
+    <article class="card firework" data-category="series">
+      <span class="badge badge-upcoming">Episódio 4 • Anunciado (2026/2027)</span>
+      <h2>Firework (Fogo de Artifício)</h2>
+      <div class="song-title">Música: Projeto em produção</div>
+      <ul class="meta-list">
+        <li><span class="meta-label">Estado:</span> Revelado oficialmente em novembro de 2026</li>
+        <li><span class="meta-label">Objeto:</span> Fogo de artifício / arte pirotécnica</li>
+        <li><span class="meta-label">Produção:</span> Co-dirigido por Kat e Nate (audições abertas até jan. 2027)</li>
+      </ul>
+      <p class="description">
+        A quarta personagem oficial da série <em>This is ♥︎</em>, anunciada como a sucessora de Scrapbook para dar continuidade ao universo musical e visual criado por katyj98.
+      </p>
+    </article>
+
+    <!-- 5. Pistachio -->
+    <article class="card pistachio" data-category="bonus">
+      <span class="badge badge-mascot">Mascote Original • 2013</span>
+      <h2>Pistachio (Pistácio)</h2>
+      <div class="song-title">Objectsona / Mascote do Criador</div>
+      <ul class="meta-list">
+        <li><span class="meta-label">Pronomes:</span> He/Him (Ele/Dele)</li>
+        <li><span class="meta-label">Objeto:</span> Fruto de pistácio com casca aberta</li>
+        <li><span class="meta-label">Papel:</span> Avatar principal de katyj98 na comunidade OSC</li>
+      </ul>
+      <p class="description">
+        Embora não tenha um vídeo musical próprio intitulado <em>"This is Pistachio"</em>, completa o grupo das 5 personagens originais (OCs) principais de katyj98, servindo como a sua identidade visual desde 2013.
+      </p>
+    </article>
+  </div>
+
+  <section class="section-box">
+    <h3>Personagens Secundárias e Familiares (Universo Scrapbook)</h3>
+    <p style="color: var(--muted); font-size: 0.93rem;">
+      Além dos protagonistas principais de cada vídeo musical, a história de <strong>This is Scrapbook</strong> introduz familiares e personagens de apoio ligadas ao tema escolar e de papelaria:
+    </p>
+    <div class="secondary-grid">
+      <div class="secondary-item">
+        <h4>Yearbook (Anuário)</h4>
+        <p>Irmã de Scrapbook no universo da história.</p>
+      </div>
+      <div class="secondary-item">
+        <h4>Binder (Dossier / Capa)</h4>
+        <p>Mãe de Scrapbook e Yearbook.</p>
+      </div>
+      <div class="secondary-item">
+        <h4>Easel (Cavalete)</h4>
+        <p>Pai de Scrapbook, ligado ao lado artístico.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Compilado com base nas obras oficiais de <strong>katyj98 / kitkatyj</strong> (Série <em>This is ♥︎</em>).
+  </footer>
+</div>
+
+<script>
+  function filterCards(category) {
+    const cards = document.querySelectorAll('.card');
+    const buttons = document.querySelectorAll('.filter-btn');
+
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    cards.forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
